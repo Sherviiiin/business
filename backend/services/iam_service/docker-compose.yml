@@ -1,0 +1,65 @@
+services:
+  mysql:
+    image: mysql:latest
+    container_name: mysql
+    environment:
+      MYSQL_DATABASE: iam_service
+      MYSQL_ROOT_PASSWORD: root
+    ports:
+      - "5506:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - app-network
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:latest
+    container_name: redis
+    ports:
+      - "6379:6379"
+    networks:
+      - app-network
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  iam:
+    build:
+      context: ../services/iam_service
+      dockerfile: Dockerfile
+    container_name: iam_service
+    environment:
+      - DATABASE_URL=mysql+pymysql://root:root@mysql:3306/iam_service
+      - REDIS_URL=redis://redis:6379
+      - EMAIL_ADDRESS=arshia.jalali83@gmail.com
+      - EMAIL_PASSWORD=xvev kbhy sais wibd
+      - SECRET_KEY=vezy6zuy2rEGn/gPFKNTmfSkxPcHKIa8AuLWb+w5JwQ1
+      - ALGORITHM=HS256
+      - ACCESS_TOKEN_EXPIRE_MINUTES=4500
+    ports:
+      - "8000:8000"
+    networks:
+      - app-network
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.iam.rule=Host(`iam.localhost`)"
+      - "traefik.http.services.iam.loadbalancer.server.port=8000"
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+networks:
+  app-network:
+    driver: bridge
+
+volumes:
+  mysql_data:

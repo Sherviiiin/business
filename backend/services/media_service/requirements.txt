@@ -1,0 +1,13 @@
+fastapi
+pymongo
+motor
+python-multipart
+pydantic
+pydantic-settings
+pydantic_core
+httpx
+tenacity
+aiobreaker
+loguru
+pytest
+pytest.asyncio

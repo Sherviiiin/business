@@ -1,0 +1,170 @@
+services:
+  mongodb:
+    image: mongo:latest
+    container_name: mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+    networks:
+      - app-network
+
+  media:
+    build:
+      context: ../services/media_service
+      dockerfile: Dockerfile
+    container_name: media_service
+    environment:
+      - DATABASE_URL=mongodb://mongodb:27017
+      - DATABASE_NAME=media_service
+      - FILE_STORAGE_PATH=/app/media
+      - IAM_URL=http://iam:8000
+      - IAM_PORT=8000
+    networks:
+      - app-network
+    ports:
+      - "8001:8000"
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.media.rule=Host(`media.localhost`)"
+      - "traefik.http.services.media.loadbalancer.server.port=8000"
+    restart: unless-stopped
+    depends_on:
+      - mongodb
+
+  frontend:
+    build:
+      context: ../../karnazar/karnazar
+      dockerfile: Dockerfile
+    container_name: karnazar_frontend
+    restart: unless-stopped
+    ports:
+      - "3000:80"
+    networks:
+      - app-network
+    depends_on:
+      - media
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.frontend.rule=Host(`karnazar.localhost`)"
+      - "traefik.http.services.frontend.loadbalancer.server.port=80"
+
+  postgres:
+    image: postgres:15
+    container_name: postgres
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: password123
+      POSTGRES_DB: BUSINESS_CORE   # فقط دیتابیس اولیه را اینجا ست می‌کنی
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./init_comment_core.sql:/docker-entrypoint-initdb.d/init_comment_core.sql:ro
+    networks:
+      - app-network
+
+  pgadmin:
+    image: dpage/pgadmin4
+    container_name: pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@example.com
+      PGADMIN_DEFAULT_PASSWORD: admin123
+    ports:
+      - "8081:80"
+    depends_on:
+      - postgres
+    networks:
+      - app-network
+
+  business_core:
+    build:
+      context: ../../business2/review/business_core  # مسیر پروژه
+      dockerfile: Dockerfile
+    container_name: business_core
+    environment:
+      DB_NAME: BUSINESS_CORE
+      DB_USER: admin
+      DB_PASS: password123
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_DIALECT: postgres
+      JWT_SECRET: "your_jwt_secret"
+      PORT: 3001
+    ports:
+      - "3001:3001"
+    depends_on:
+      - postgres
+    networks:
+      - app-network
+
+  comment_core:
+    build:
+      context: ../../business2/review/comment_core
+      dockerfile: Dockerfile
+    container_name: comment_core
+    environment:
+      # متغیرهای محیطی مربوط به دیتابیس و سرویس
+      DB_NAME: COMMENT_CORE
+      DB_USER: admin
+      DB_PASS: password123
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_DIALECT: postgres
+      PORT: 3002
+    ports:
+      - "3002:3002"
+    depends_on:
+      - postgres
+    networks:
+      - app-network
+
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: rabbitmq
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    networks:
+      - app-network
+
+  nginx-business:
+    image: nginx:alpine
+    container_name: nginx_business
+    volumes:
+      - ../../business2/review/nginx-business.conf:/etc/nginx/conf.d/default.conf:ro
+      - ../../business2/review/cert.pem:/etc/nginx/certs/cert.pem:ro
+      - ../../business2/review/key.pem:/etc/nginx/certs/key.pem:ro
+    networks:
+      - app-network
+    ports:
+      - "442:442"
+    depends_on:
+      - business_core
+
+  nginx-comment:
+    image: nginx:alpine
+    container_name: nginx_comment
+    volumes:
+      - ../../business2/review/nginx-comment.conf:/etc/nginx/conf.d/default.conf:ro
+      - ../../business2/review/cert.pem:/etc/nginx/certs/cert.pem:ro
+      - ../../business2/review/key.pem:/etc/nginx/certs/key.pem:ro
+    networks:
+      - app-network
+    ports:
+      - "444:443"  # به جای 443، 444 روی سیستم تا تداخل نشه
+    depends_on:
+      - comment_core
+
+
+
+
+networks:
+  app-network:
+    driver: bridge
+
+volumes:
+  mongodb_data:
+  pgdata:
+
+

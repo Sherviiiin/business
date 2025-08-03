@@ -1,0 +1,87 @@
+// ---------------------------------------------------------------------------------- POST endpoints
+###
+POST https://localhost:443/comment-core/new-comment
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJmM2Q0MDc1Ny1kNjY2LTQ0YjktOWYwOC0zZDAwMzBlMjEzYzUiLCJyb2xlIjoidXNlciIsImV4cCI6MTc1NTI1Mjc1NX0.37rmr_Ywh3E4gF34w2E2MDTSc5MUYlQ7kU51Sc9i2rw
+Content-Type: application/json
+
+{
+    "business_id": 7,
+    "comment_by_roll": "user",
+    "commenter_id": 13,
+    //"reply_on_roll": "business",
+    //"reply_on_id": 8,
+    "comment_text": "NEW COMMENT 6."
+}
+
+
+
+###
+POST https://localhost:443/comment-core/new-rate
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJmM2Q0MDc1Ny1kNjY2LTQ0YjktOWYwOC0zZDAwMzBlMjEzYzUiLCJyb2xlIjoidXNlciIsImV4cCI6MTc1NTI1Mjc1NX0.37rmr_Ywh3E4gF34w2E2MDTSc5MUYlQ7kU51Sc9i2rw
+Content-Type: application/json
+
+{
+    "user_id": 12,
+    "business_id": 7,
+    "rate": 2
+}
+
+
+
+###
+POST https://localhost:443/comment-core/new-view
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJmM2Q0MDc1Ny1kNjY2LTQ0YjktOWYwOC0zZDAwMzBlMjEzYzUiLCJyb2xlIjoidXNlciIsImV4cCI6MTc1NTI1Mjc1NX0.37rmr_Ywh3E4gF34w2E2MDTSc5MUYlQ7kU51Sc9i2rw
+Content-Type: application/json
+
+{
+    "user_id": 18,
+    "business_id": 7
+}
+
+
+
+###
+POST https://localhost:443/comment-core/new-save
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJmM2Q0MDc1Ny1kNjY2LTQ0YjktOWYwOC0zZDAwMzBlMjEzYzUiLCJyb2xlIjoidXNlciIsImV4cCI6MTc1NTI1Mjc1NX0.37rmr_Ywh3E4gF34w2E2MDTSc5MUYlQ7kU51Sc9i2rw
+Content-Type: application/json
+
+{
+    "user_id": 14,
+    "business_id": 7
+}
+
+
+// ---------------------------------------------------------------------------------- DELETE endpoints
+###
+DELETE https://localhost:443/comment-core/delete-comment
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJmM2Q0MDc1Ny1kNjY2LTQ0YjktOWYwOC0zZDAwMzBlMjEzYzUiLCJyb2xlIjoiYWRtaW4iLCJleHAiOjE3NTUyNTI3NTV9.IoxPLPNM3lPkoUc_850zZ1x1GQwvIIH-VEsCcHqK7zI
+Content-Type: application/json
+
+{
+    "comment_id": 34
+}
+
+
+
+// ---------------------------------------------------------------------------------- GET endpoints
+###
+GET https://localhost:443/comment-core/business-activities?business_id=13
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJmM2Q0MDc1Ny1kNjY2LTQ0YjktOWYwOC0zZDAwMzBlMjEzYzUiLCJyb2xlIjoiYnVzaW5lc3MiLCJleHAiOjE3NTUyNTI3NTV9.Pjmbd5egX7II4_hwovDVykob_qd4g_ffDcwn-Kcji58
+
+
+
+###
+GET https://localhost:443/comment-core/user-activities?user_id=13
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJmM2Q0MDc1Ny1kNjY2LTQ0YjktOWYwOC0zZDAwMzBlMjEzYzUiLCJyb2xlIjoidXNlciIsImV4cCI6MTc1NTI1Mjc1NX0.37rmr_Ywh3E4gF34w2E2MDTSc5MUYlQ7kU51Sc9i2rw
+
+
+
+###
+GET https://localhost:443/comment-core/business-page-interactions?business_id=38
+
+
+
+
+
+
+
