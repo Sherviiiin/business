@@ -8,7 +8,7 @@ const Save = sequelize.define('save', {
         autoIncrement: true 
     },
     user_id: { 
-        type: DataTypes.INTEGER, 
+        type: DataTypes.UUID, 
         allowNull: false 
     },
     business_id: { 

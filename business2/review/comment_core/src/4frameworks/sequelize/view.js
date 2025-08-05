@@ -9,7 +9,7 @@ const View = sequelize.define('view', {
         autoIncrement: true 
     },
     user_id: { 
-        type: DataTypes.INTEGER, 
+        type: DataTypes.UUID, 
         allowNull: false 
     },
     business_id: { 

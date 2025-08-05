@@ -17,7 +17,7 @@ const Comment = sequelize.define('comment', {
         allowNull: false
     },
     commenter_id: { 
-        type: DataTypes.INTEGER, 
+        type: DataTypes.UUID, 
         allowNull: false 
     },
     commenter_name: {                

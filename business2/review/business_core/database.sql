@@ -16,7 +16,10 @@ CREATE TABLE business(
 
     business_phone_contact VARCHAR(11),
     business_instagram VARCHAR(50),
-    business_x VARCHAR(50)
+    business_x VARCHAR(50),
+
+    -- NEW
+    image_id VARCHAR(60)
 );
 CREATE TABLE business_stats(
     business_id INT PRIMARY KEY REFERENCES business(business_id),
