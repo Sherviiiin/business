@@ -27,9 +27,9 @@ My main contribution was the Core Services backend under `business2/review`. Oth
 - Nginx
 - Docker
 
-## Project Structure
+## System Structure
 
-The project is organized into multiple services with separate responsibilities and databases.
+The system is organized into two services with separate responsibilities.
 
 ## My Contribution
 
